@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>World Quest: Open World — Lagos District</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#06110c;font-family:system-ui,sans-serif;color:#f3eee4}
+#game{position:fixed;inset:0}canvas{display:block}.hud{position:fixed;z-index:5;pointer-events:none}
+#top{top:10px;left:10px;background:rgba(6,17,12,.72);border:1px solid #d9a44155;border-radius:12px;padding:10px 12px;max-width:320px}
+#top h1{font-size:16px}#top h1 span{color:#d9a441}#mission{font-size:13px;margin-top:4px;color:#ffe9b8}
+#stats{font-size:12px;opacity:.9}#map{top:10px;right:10px;width:132px;height:132px;border-radius:50%;border:2px solid #d9a44188;background:#0a1f14}
+#prompt{bottom:118px;left:50%;transform:translateX(-50%);background:rgba(6,17,12,.85);padding:8px 14px;border-radius:999px;font-size:14px;display:none;white-space:nowrap}
+#dialogue{bottom:18px;left:50%;transform:translateX(-50%);width:min(560px,92vw);background:rgba(6,17,12,.92);border:1px solid #d9a441;border-radius:14px;padding:14px;display:none;pointer-events:auto}
+#dialogue b{color:#d9a441}#dialogue p{margin:6px 0 10px;line-height:1.45}
+button{pointer-events:auto;background:#d9a441;color:#06110c;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+#overlay{position:fixed;inset:0;z-index:10;background:rgba(6,17,12,.88);display:flex;align-items:center;justify-content:center;padding:20px}
+.card{max-width:560px;text-align:center}.card h1{font-size:34px}.card h1 span{color:#d9a441}.card p{line-height:1.55;margin:12px 0}
+.heroes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.hero{background:#10261a;color:#f3eee4;border:2px solid #ffffff33;padding:12px;border-radius:14px;width:150px}
+.hero.sel{border-color:#d9a441}.hero small{display:block;opacity:.85;margin-top:4px;font-weight:400}
+#touch{position:fixed;inset:auto 0 0 0;z-index:6;display:none;justify-content:space-between;padding:0 14px 18px;pointer-events:none}
+#joy{width:118px;height:118px;border-radius:50%;border:2px solid #ffffff55;background:rgba(255,255,255,.08);position:relative;pointer-events:auto;touch-action:none}
+#stick{width:50px;height:50px;border-radius:50%;background:#d9a441;position:absolute;left:34px;top:34px}
+.tbtns{display:grid;grid-template-columns:64px 64px;gap:10px;pointer-events:auto}
+.tbtns button{height:64px;border-radius:50%;font-size:11px}
+@media(pointer:coarse){#touch{display:flex}#prompt{bottom:150px}}
+</style></head><body><div id="game"></div>
+<div class="hud" id="top"><h1>WORLD QUEST <span>OPEN WORLD</span></h1><div id="mission"></div><div id="stats"></div></div>
+<canvas class="hud" id="map" width="264" height="264"></canvas>
+<div class="hud" id="prompt"></div>
+<div class="hud" id="dialogue"><b id="dname"></b><p id="dtext"></p><button id="dnext">Continue</button></div>
+<div id="touch"><div id="joy"><div id="stick"></div></div><div class="tbtns">
+<button data-k="jump">JUMP</button><button data-k="act">ACT</button><button data-k="run">RUN</button><button data-k="car">CAR</button></div></div>
+<div id="overlay"><div class="card"><h1>WORLD QUEST<br><span>OPEN WORLD</span></h1>
+<p>Ojuelegba District, Lagos. Walk the streets, meet the neighbourhood, drive the danfo, and complete Mama Nkechi's market run.</p>
+<div class="heroes" id="heroes"></div>
+<p style="font-size:13px;opacity:.85">WASD move · Shift run · Space jump · E interact · F danfo · drag camera · P pause · V save</p>
+<button id="start">Enter Lagos</button> <button id="continue" style="display:none;background:#7fe3b1">Continue saved game</button>
+</div></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="./game.js"></script></body></html>
